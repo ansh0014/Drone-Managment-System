@@ -1,5 +1,6 @@
 package com.drone.management.user.entity;
 
+import com.drone.management.organisation.entity.Organisation;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -36,6 +37,7 @@ public class User {
 
     @Column(nullable = false)
     private String email;
+
     @Column(
         name = "google_id",
         nullable = false,
@@ -47,6 +49,15 @@ public class User {
     @Column(nullable = false, length = 50)
     @Builder.Default
     private String role = "USER";
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(
+        name = "organisation_id",
+        foreignKey = @ForeignKey(
+            name = "fk_users_organisation"
+        )
+    )
+    private Organisation organisation;
 
     @Column(
         name = "created_at",
