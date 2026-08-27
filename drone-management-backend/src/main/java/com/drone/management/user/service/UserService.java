@@ -2,14 +2,16 @@ package com.drone.management.user.service;
 
 import com.drone.management.user.entity.User;
 import com.drone.management.user.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@RequiredArgsConstructor
 public class UserService {
 
     private final UserRepository userRepository;
+
+        public UserService(UserRepository userRepository) {
+                this.userRepository = userRepository;
+        }
 
     public User findOrCreateGoogleUser(
             String googleId,
@@ -22,6 +24,13 @@ public class UserService {
                         googleId,
                         email,
                         name
+                ));
+    }
+
+    public User findByGoogleId(String googleId) {
+        return userRepository.findByGoogleId(googleId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "User not found"
                 ));
     }
 
